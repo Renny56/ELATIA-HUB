@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Elatia Elorkiu Chama Hub</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0b1430">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1430;--ivory:#fff8eb;--amber:#ffae42;--line:#ffffff24;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--ivory);font:15px/1.5 Figtree,sans-serif}
+h1,h2,h3{font-family:Fraunces,serif;margin:0 0 10px}
+input,select,textarea,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#101c40}
+input,select,textarea{width:100%;margin:4px 0 10px}button{cursor:pointer}button:hover{border-color:var(--amber)}.go{background:var(--amber);color:var(--navy);font-weight:600}
+.glass{background:#0b1430a8;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;padding:18px}
+#login{min-height:100vh;background:url(bg.jpg) center 35%/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px}
+#login h1{text-transform:uppercase;text-align:center;text-shadow:0 2px 8px #000;font-size:clamp(24px,6vw,42px)}
+#login form{width:min(360px,100%)}.tag{align-self:flex-start;max-width:420px;text-shadow:0 1px 6px #000}.tag span{border:1px solid var(--line);border-radius:20px;padding:3px 10px;background:#0008}
+nav{position:fixed;inset:0 auto 0 0;width:250px;overflow:auto;background:#081028;padding:16px;text-align:center;z-index:2;transition:.2s}
+nav button{display:block;width:100%;margin:3px 0;text-align:left;background:none;border-color:transparent}nav button.on{background:#ffae4226;border-color:var(--amber)}
+nav h4{text-align:left;margin:14px 0 2px;text-transform:uppercase;font-size:12px;opacity:.6}
+.logo{width:72px;border-radius:18px;animation:b 2s infinite}@keyframes b{50%{transform:translateY(-7px)}}@media(prefers-reduced-motion:reduce){.logo{animation:none}}
+main{margin-left:250px;padding:20px 20px 90px}#fab{display:none;position:fixed;right:16px;bottom:16px;z-index:3}
+@media(max-width:760px){nav{transform:translateX(-100%)}nav.open{transform:none}main{margin:0;padding:14px 14px 90px}#fab{display:block}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}.cards b{display:block;font:700 22px Fraunces,serif}progress{width:100%;accent-color:var(--amber)}
+.wrap{overflow:auto;margin:10px 0}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}td button{padding:3px 8px;margin-right:4px}
+dialog{background:var(--navy);color:var(--ivory);border:1px solid var(--line);border-radius:14px;width:min(420px,94vw)}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:4;width:max-content;max-width:92vw}[hidden]{display:none!important}
+@media print{nav,#fab,button,input,select{display:none!important}main{margin:0}body{background:#fff;color:#000}.glass{background:none}}
+</style></head><body>
+<div id="login" hidden><h1>Elatia Elorkiu Nalepo</h1><form class="glass" id="auth"></form>
+<div class="tag"><span>Members' portal</span><h2>Together we save, together we grow.</h2>Track your monthly contributions, function dues, celebration pledges, and upcoming meetings — private to every member, managed by your officials.</div></div>
+<div id="app" hidden><nav id="nav"></nav><main id="main"></main><button id="fab" class="go">Menu</button></div>
+<dialog id="dlg"></dialog><div id="toast" class="bar glass" hidden></div><div id="off" class="bar glass" hidden>You are offline. Changes can't be saved.</div><div id="inst" class="bar glass" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="app.js"></script></body></html>
