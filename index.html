@@ -21,7 +21,9 @@ main{margin-left:250px;padding:20px 20px 90px}#fab{display:none;position:fixed;r
 .wrap{overflow:auto;margin:10px 0}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}td button{padding:3px 8px;margin-right:4px}
 dialog{background:var(--navy);color:var(--ivory);border:1px solid var(--line);border-radius:14px;width:min(420px,94vw)}
 .bar{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:4;width:max-content;max-width:92vw}[hidden]{display:none!important}
-@media print{nav,#fab,button,input,select{display:none!important}main{margin:0}body{background:#fff;color:#000}.glass{background:none}}
+#app::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#0b143080,#0b1430a6),url(dash.jpg) center/cover}
+nav{background:#081028cc;backdrop-filter:blur(12px)}
+@media print{#app::before{display:none}nav,#fab,button,input,select{display:none!important}main{margin:0}body{background:#fff;color:#000}.glass{background:none}}
 </style></head><body>
 <div id="login" hidden><h1>Elatia Elorkiu Nalepo</h1><form class="glass" id="auth"></form>
 <div class="tag"><span>Members' portal</span><h2>Together we save, together we grow.</h2>Track your monthly contributions, function dues, celebration pledges, and upcoming meetings — private to every member, managed by your officials.</div></div>
