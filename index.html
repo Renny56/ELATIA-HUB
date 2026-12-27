@@ -22,11 +22,15 @@ main{margin-left:250px;padding:20px 20px 90px}#fab{display:none;position:fixed;r
 dialog{background:var(--navy);color:var(--ivory);border:1px solid var(--line);border-radius:14px;width:min(420px,94vw)}
 .bar{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:4;width:max-content;max-width:92vw}[hidden]{display:none!important}
 #app::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#0b143080,#0b1430a6),url(dash.jpg) center/cover}
-nav{background:#081028cc;backdrop-filter:blur(12px)}
+nav{background:linear-gradient(170deg,#6e1420ee,#2c1450ee);backdrop-filter:blur(12px);border-right:2px solid var(--amber)}
+nav{transform:translateX(-100%)}nav.open{transform:none}main{margin-left:0;padding-bottom:90px}#fab{display:block}
+nav{display:flex;flex-direction:column}nav>*{flex-shrink:0}nav .logo{align-self:center}
+nav>p:last-child{margin:auto 0 0;position:sticky;bottom:0;padding:9px;border-radius:18px;background:var(--amber);color:var(--navy);font-weight:600;box-shadow:0 4px 14px #0008;animation:b 2s infinite}nav>p:last-child small{font-size:14px}
+@media(prefers-reduced-motion:reduce){nav>p:last-child{animation:none}}
 @media print{#app::before{display:none}nav,#fab,button,input,select{display:none!important}main{margin:0}body{background:#fff;color:#000}.glass{background:none}}
 </style></head><body>
 <div id="login" hidden><h1>Elatia Elorkiu Nalepo</h1><form class="glass" id="auth"></form>
 <div class="tag"><span>Members' portal</span><h2>Together we save, together we grow.</h2>Track your monthly contributions, function dues, celebration pledges, and upcoming meetings — private to every member, managed by your officials.</div></div>
 <div id="app" hidden><nav id="nav"></nav><main id="main"></main><button id="fab" class="go">Menu</button></div>
 <dialog id="dlg"></dialog><div id="toast" class="bar glass" hidden></div><div id="off" class="bar glass" hidden>You are offline. Changes can't be saved.</div><div id="inst" class="bar glass" hidden></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="app.js"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="app.js"></script><script>document.addEventListener("click",e=>{if(!e.target.closest("#nav,#fab,#dlg"))document.getElementById("nav").classList.remove("open")})</script></body></html>
