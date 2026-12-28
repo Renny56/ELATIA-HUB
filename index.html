@@ -27,6 +27,14 @@ nav{transform:translateX(-100%)}nav.open{transform:none}main{margin-left:0;paddi
 nav{display:flex;flex-direction:column}nav>*{flex-shrink:0}nav .logo{align-self:center}
 nav>p:last-child{margin:auto 0 0;position:sticky;bottom:0;padding:9px;border-radius:18px;background:var(--amber);color:var(--navy);font-weight:600;box-shadow:0 4px 14px #0008;animation:b 2s infinite}nav>p:last-child small{font-size:14px}
 @media(prefers-reduced-motion:reduce){nav>p:last-child{animation:none}}
+.cards>div{--c:#ffae42;border-top:4px solid var(--c);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 32%,#0b1430d0),#0b1430c0);transition:transform .2s,box-shadow .2s;animation:rise .5s both}
+.cards>div:hover{transform:translateY(-4px);box-shadow:0 10px 24px #0008}.cards b{font-size:26px;color:var(--c)}
+.cards>div:nth-child(5n+2){--c:#4ade80;animation-delay:.07s}.cards>div:nth-child(5n+3){--c:#ff7b6b;animation-delay:.14s}.cards>div:nth-child(5n+4){--c:#5ec8ff;animation-delay:.21s}.cards>div:nth-child(5n){--c:#d49bff;animation-delay:.28s}
+.cards progress{accent-color:var(--c);height:10px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.wrap{border-radius:12px;background:#0b1430cc;border:1px solid var(--line)}th{background:linear-gradient(90deg,#b4531f,#6e1420);color:#fff8eb}tr:nth-child(odd) td{background:#ffffff0d}tr:hover td{background:#ffae4233}
+@media(prefers-reduced-motion:reduce){.cards>div{animation:none;transition:none}}
+@media print{.cards>div{animation:none;background:none}.cards b{color:#000}.wrap{background:none}th{background:#ddd;color:#000}tr td{background:none!important}}
 @media print{#app::before{display:none}nav,#fab,button,input,select{display:none!important}main{margin:0}body{background:#fff;color:#000}.glass{background:none}}
 </style></head><body>
 <div id="login" hidden><h1>Elatia Elorkiu Nalepo</h1><form class="glass" id="auth"></form>
