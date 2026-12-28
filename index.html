@@ -34,11 +34,27 @@ nav>p:last-child{margin:auto 0 0;position:sticky;bottom:0;padding:9px;border-rad
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 .wrap{border-radius:12px;background:#0b1430cc;border:1px solid var(--line)}th{background:linear-gradient(90deg,#b4531f,#6e1420);color:#fff8eb}tr:nth-child(odd) td{background:#ffffff0d}tr:hover td{background:#ffae4233}
 @media(prefers-reduced-motion:reduce){.cards>div{animation:none;transition:none}}
+html[data-theme=dark] #app::before,html[data-theme=light] #app::before{display:none}
+html[data-theme=dark] body{background:#0d0f14}html[data-theme=dark] nav{background:#161922}html[data-theme=dark] .glass{background:#171b25}
+html[data-theme=light]{color-scheme:light;--line:#0b143033}
+html[data-theme=light] #app,html[data-theme=light] dialog{color:#14213d}html[data-theme=light] body{background:#f6f1e7}html[data-theme=light] dialog{background:#fff}
+html[data-theme=light] #app :is(input,select,textarea,button:not(.go)),html[data-theme=light] dialog :is(input,select,textarea,button:not(.go)){background:#fff;color:#14213d}
+html[data-theme=light] nav{background:#fff}html[data-theme=light] nav button{border-color:transparent}html[data-theme=light] nav button.on{background:#ffae4240;border-color:var(--amber)}
+html[data-theme=light] #app .glass,html[data-theme=light] .wrap,html[data-theme=light] #toast{background:#fff;color:#14213d}html[data-theme=light] .cards b{color:#14213d}
+html[data-theme=light] tr:nth-child(odd) td{background:#0b14300a}
+.cards>div{animation:none}main.enter>*,main.enter .cards>div{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+main.enter>:nth-child(2),main.enter .cards>:nth-child(2){animation-delay:.08s}main.enter>:nth-child(3),main.enter .cards>:nth-child(3){animation-delay:.16s}
+main.enter>:nth-child(4),main.enter .cards>:nth-child(4){animation-delay:.24s}main.enter>:nth-child(5),main.enter .cards>:nth-child(5){animation-delay:.32s}
+main.enter>:nth-child(n+6),main.enter .cards>:nth-child(n+6){animation-delay:.4s}
+footer{text-align:center;font-size:13px;opacity:.8;margin-top:28px}#login footer{margin:0;text-shadow:0 1px 6px #000}
+@media(prefers-reduced-motion:reduce){main.enter>*,main.enter .cards>div{animation:none}}
+nav>p:last-child span{display:block;font-size:11px;font-weight:400}nav>p:last-child br{display:none}
+#login{position:relative;padding-bottom:48px}#login footer{position:absolute;left:0;right:0;bottom:12px}
 @media print{.cards>div{animation:none;background:none}.cards b{color:#000}.wrap{background:none}th{background:#ddd;color:#000}tr td{background:none!important}}
 @media print{#app::before{display:none}nav,#fab,button,input,select{display:none!important}main{margin:0}body{background:#fff;color:#000}.glass{background:none}}
 </style></head><body>
 <div id="login" hidden><h1>Elatia Elorkiu Nalepo</h1><form class="glass" id="auth"></form>
-<div class="tag"><span>Members' portal</span><h2>Together we save, together we grow.</h2>Track your monthly contributions, function dues, celebration pledges, and upcoming meetings — private to every member, managed by your officials.</div></div>
+<div class="tag"><span>Members' portal</span><h2>Together we save, together we grow.</h2>Track your monthly contributions, function dues, celebration pledges, and upcoming meetings — private to every member, managed by your officials.</div><footer>© 2026 Elatia Elorkiu Chama. All rights reserved.</footer></div>
 <div id="app" hidden><nav id="nav"></nav><main id="main"></main><button id="fab" class="go">Menu</button></div>
 <dialog id="dlg"></dialog><div id="toast" class="bar glass" hidden></div><div id="off" class="bar glass" hidden>You are offline. Changes can't be saved.</div><div id="inst" class="bar glass" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="app.js"></script><script>document.addEventListener("click",e=>{if(!e.target.closest("#nav,#fab,#dlg"))document.getElementById("nav").classList.remove("open")})</script></body></html>
