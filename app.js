@@ -140,3 +140,4 @@ const net=()=>$('#off').hidden=navigator.onLine;addEventListener('online',net);a
 navigator.serviceWorker?.register('sw.js');
 sb.auth.onAuthStateChange(e=>{if(e=='PASSWORD_RECOVERY')setTimeout(()=>form('Set a new password',[['pw','New password','password']],async o=>{const{error}=await sb.auth.updateUser({password:o.pw});toast(error?error.message:'Password updated');return !error}),500)});
 sb.auth.getSession().then(({data})=>data.session?load():showLogin());
+document.head.insertAdjacentHTML('beforeend','<style>.cards>div{min-width:0;container-type:inline-size;overflow-wrap:anywhere}.cards b{font-size:clamp(16px,11cqi,26px);line-height:1.3}</style>');
