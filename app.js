@@ -141,3 +141,23 @@ navigator.serviceWorker?.register('sw.js');
 sb.auth.onAuthStateChange(e=>{if(e=='PASSWORD_RECOVERY')setTimeout(()=>form('Set a new password',[['pw','New password','password']],async o=>{const{error}=await sb.auth.updateUser({password:o.pw});toast(error?error.message:'Password updated');return !error}),500)});
 sb.auth.getSession().then(({data})=>data.session?load():showLogin());
 document.head.insertAdjacentHTML('beforeend','<style>.cards>div{min-width:0;container-type:inline-size;overflow-wrap:anywhere}.cards b{font-size:clamp(16px,11cqi,26px);line-height:1.3}</style>');
+// motion: spring menu, blur behind it, ripple, page transition
+document.head.insertAdjacentHTML('beforeend',`<style>@media(prefers-reduced-motion:no-preference){
+#nav{transition:transform .45s cubic-bezier(.34,1.35,.64,1);box-shadow:-40px 0 0 #6e1420}
+#nav.open>button,#nav.open>h4{animation:navin .4s both}
+#nav>:nth-child(n+5){animation-delay:.06s!important}#nav>:nth-child(n+8){animation-delay:.12s!important}#nav>:nth-child(n+11){animation-delay:.18s!important}#nav>:nth-child(n+15){animation-delay:.24s!important}
+@keyframes navin{from{opacity:0;translate:-24px 0}}
+#main{transition:filter .3s,transform .3s}body:has(#nav.open) #main{filter:blur(4px);transform:scale(.97)}
+#main{view-transition-name:page}
+::view-transition-old(page){animation:pageout .22s ease-in both}::view-transition-new(page){animation:pagein .38s .08s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pageout{to{opacity:0;translate:-60px 0}}@keyframes pagein{from{opacity:0;translate:70px 0}}}</style>`);
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,plainRender=render;
+// long lists: rows slide in one after another, and as you scroll to them
+const rowWatch=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{rowWatch.unobserve(e.target);const m=e.target.rowMotion;m.effect.updateTiming({delay:Math.min(i,14)*55});m.play()}));
+function slideRows(){rowWatch.disconnect();if(still())return;document.querySelectorAll('#main tr:not(:first-child)').forEach(r=>{r.rowMotion=r.animate([{opacity:0,transform:'translateX(40px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});r.rowMotion.pause();rowWatch.observe(r)})}
+addEventListener('beforeprint',()=>document.getAnimations().forEach(x=>{try{x.finish()}catch(e){}}));
+const draw=()=>{const fresh=shownTab!=tab;plainRender();if(fresh)slideRows()};
+render=()=>{if(document.startViewTransition&&!still()&&shownTab&&shownTab!=tab)document.startViewTransition(draw);else draw()};
+addEventListener('pointerdown',e=>{if(still()||!e.target.closest('button'))return;const r=document.createElement('span');
+r.style.cssText=`position:fixed;left:${e.clientX-10}px;top:${e.clientY-10}px;width:20px;height:20px;border-radius:50%;background:#ffae4299;pointer-events:none;z-index:9`;
+document.body.append(r);r.animate([{transform:'scale(.3)',opacity:1},{transform:'scale(5)',opacity:0}],{duration:500,easing:'ease-out'}).onfinish=()=>r.remove()});
