@@ -200,3 +200,16 @@ addEventListener('pointerdown',e=>{if(still()||!e.target.closest('button'))retur
 r.style.cssText=`position:fixed;left:${e.clientX-10}px;top:${e.clientY-10}px;width:20px;height:20px;border-radius:50%;background:#ffae4299;pointer-events:none;z-index:9`;
 document.body.append(r);r.animate([{transform:'scale(.3)',opacity:1},{transform:'scale(5)',opacity:0}],{duration:500,easing:'ease-out'}).onfinish=()=>r.remove()});
 setInterval(()=>{if(me&&tab=='Meetings'&&!$('#dlg').open)render()},60000);
+// side menu: a colour for each section, tabs as tiles two side by side
+document.head.insertAdjacentHTML('beforeend',`<style>
+#nav h4{opacity:1;color:var(--c);border-bottom:2px solid var(--c);padding-bottom:2px;margin:12px 0 6px}
+#nav .sec{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#nav .sec button{margin:0;min-height:52px;text-align:center;font-size:13px;line-height:1.25;padding:6px 4px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);border-bottom-width:3px;background:color-mix(in srgb,var(--c) 22%,transparent)}
+#nav .sec button.on{background:var(--c);color:#0b1430!important;font-weight:600}
+html[data-theme=light] #nav h4{color:color-mix(in srgb,var(--c) 55%,#000)}
+@media(prefers-reduced-motion:no-preference){#nav.open>.sec{animation:navin .4s .1s both}}
+</style>`);
+function paintMenu(){['#ffc153','#5ee08f','#6ccbff','#e0a8ff'].forEach((c,i)=>{const h=document.querySelectorAll('#nav>h4')[i];if(!h||h.nextElementSibling?.className=='sec')return;h.style.setProperty('--c',c);
+const box=document.createElement('div');box.className='sec';box.style.setProperty('--c',c);
+while(h.nextElementSibling?.tagName=='BUTTON'&&h.nextElementSibling.textContent!='Install app')box.append(h.nextElementSibling);h.after(box)})}
+new MutationObserver(paintMenu).observe($('#nav'),{childList:true});paintMenu();
