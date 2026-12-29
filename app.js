@@ -200,16 +200,27 @@ addEventListener('pointerdown',e=>{if(still()||!e.target.closest('button'))retur
 r.style.cssText=`position:fixed;left:${e.clientX-10}px;top:${e.clientY-10}px;width:20px;height:20px;border-radius:50%;background:#ffae4299;pointer-events:none;z-index:9`;
 document.body.append(r);r.animate([{transform:'scale(.3)',opacity:1},{transform:'scale(5)',opacity:0}],{duration:500,easing:'ease-out'}).onfinish=()=>r.remove()});
 setInterval(()=>{if(me&&tab=='Meetings'&&!$('#dlg').open)render()},60000);
-// side menu: a colour for each section, tabs as tiles two side by side
+// side menu: 3D colour cards in a bright sunset sequence
 document.head.insertAdjacentHTML('beforeend',`<style>
-#nav h4{opacity:1;color:var(--c);border-bottom:2px solid var(--c);padding-bottom:2px;margin:12px 0 6px}
-#nav .sec{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#nav .sec button{margin:0;min-height:52px;text-align:center;font-size:13px;line-height:1.25;padding:6px 4px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);border-bottom-width:3px;background:color-mix(in srgb,var(--c) 22%,transparent)}
-#nav .sec button.on{background:var(--c);color:#0b1430!important;font-weight:600}
-html[data-theme=light] #nav h4{color:color-mix(in srgb,var(--c) 55%,#000)}
-@media(prefers-reduced-motion:no-preference){#nav.open>.sec{animation:navin .4s .1s both}}
+html:not([data-theme=light]) #nav{background:linear-gradient(180deg,#8f1d3f,#5b1a66,#2b1a63)!important}
+#nav{perspective:700px}
+#nav h4{opacity:1;cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin:12px 0 0;padding:11px 12px;border-radius:14px;color:#1b0b2e;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 65%,#fff),var(--c) 55%);box-shadow:inset 0 2px 0 #ffffffcc,0 4px 0 color-mix(in srgb,var(--c) 65%,#000),0 0 14px color-mix(in srgb,var(--c) 55%,transparent);transition:translate .2s}
+#nav h4:hover{translate:0 -3px}#nav h4.open{border-radius:14px 14px 0 0}
+#nav h4::after{content:'▸';font-size:15px;transition:rotate .25s}#nav h4.open::after{rotate:90deg}
+#nav .sec{display:grid;grid-template-rows:0fr;visibility:hidden;border-radius:0 0 14px 14px;background:color-mix(in srgb,var(--c) 40%,#2a1048);transition:grid-template-rows .3s,visibility .3s}
+#nav h4.open+.sec{grid-template-rows:1fr;visibility:visible;margin-top:4px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 65%,#000),0 12px 18px #0006}
+#nav .sec>div{overflow:hidden;min-height:0}
+#nav .sec button{width:calc(100% - 16px);margin:6px 8px;border:0;border-radius:10px;padding:8px 12px;color:#fff;background:#ffffff26;box-shadow:0 3px 0 #0005;transition:translate .15s}
+#nav .sec button:hover{translate:4px -2px}#nav .sec button:active{translate:0 3px;box-shadow:0 0 0 #0005}
+#nav .sec button.on{background:#fff;color:#1b0b2e!important;font-weight:600;box-shadow:inset 5px 0 0 var(--c),0 3px 0 #0005}
+@media(prefers-reduced-motion:no-preference){#nav.open>h4{animation:flip .7s cubic-bezier(.3,1.4,.5,1) both!important;transform-origin:top}@keyframes flip{from{opacity:0;transform:rotateX(-75deg)}}}
 </style>`);
-function paintMenu(){['#ffc153','#5ee08f','#6ccbff','#e0a8ff'].forEach((c,i)=>{const h=document.querySelectorAll('#nav>h4')[i];if(!h||h.nextElementSibling?.className=='sec')return;h.style.setProperty('--c',c);
-const box=document.createElement('div');box.className='sec';box.style.setProperty('--c',c);
-while(h.nextElementSibling?.tagName=='BUTTON'&&h.nextElementSibling.textContent!='Install app')box.append(h.nextElementSibling);h.after(box)})}
+const openSecs=new Set();
+function paintMenu(){['#ffd21f','#ff8a1f','#ff5c93','#b98cff'].forEach((c,i)=>{const h=document.querySelectorAll('#nav>h4')[i];if(!h||h.nextElementSibling?.className=='sec')return;h.style.setProperty('--c',c);
+const box=document.createElement('div'),inner=document.createElement('div');box.className='sec';box.style.setProperty('--c',c);box.append(inner);
+while(h.nextElementSibling?.tagName=='BUTTON'&&h.nextElementSibling.textContent!='Install app')inner.append(h.nextElementSibling);h.after(box);
+const name=h.textContent,set=on=>{h.classList.toggle('open',on);h.setAttribute('aria-expanded',on)};
+set(openSecs.has(name)||!!inner.querySelector('.on'));h.tabIndex=0;h.role='button';
+h.onclick=()=>{const on=!h.classList.contains('open');set(on);on?openSecs.add(name):openSecs.delete(name)};
+h.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();h.click()}}})}
 new MutationObserver(paintMenu).observe($('#nav'),{childList:true});paintMenu();
